@@ -14,19 +14,150 @@
     .hero-copy strong,.accent{color:#247f69;font-weight:700}.portrait-wrap{position:relative;display:grid;place-items:center}.orbit{position:absolute;width:120%;aspect-ratio:1;overflow:visible;pointer-events:none;opacity:.48}.orbit ellipse{fill:none;stroke:#2aa987;stroke-width:1.2;stroke-dasharray:4 8}.orbit circle{fill:#2aa987}.headshot{position:relative;z-index:1;width:min(320px,88%);aspect-ratio:4/5;border-radius:20px;box-shadow:18px 18px 0 var(--mint);overflow:hidden}.photo-slot img{width:100%;height:100%;display:block;object-fit:cover}.headshot img{object-position:center 50%}.project-photo img{object-position:center}.about-copy strong{color:#247f69}.project-link{display:inline-flex;align-items:center;align-self:flex-start;gap:7px;margin-top:18px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:#247f69;font-size:12px;font-weight:700;transition:background .2s,color .2s,border-color .2s}.project-link svg{width:15px;height:15px;flex:none}.project-link:hover{background:var(--dark);border-color:var(--dark);color:white}.socials-band{padding:0 0 18px}.social-row{display:flex;justify-content:center;align-items:center;gap:24px}.social-link{display:inline-flex;align-items:center;gap:7px;padding:0;background:none;border:0;border-radius:0;font-size:13px;font-weight:700;transition:color .2s}.social-name{display:inline-flex;align-items:center;gap:7px}.social-link svg{width:17px;height:17px;flex:none}.social-link:hover{background:none;color:#247f69;transform:none}.social-link.pending{color:var(--muted)}
     @media(prefers-reduced-motion:reduce){.orbit animateMotion{display:none}}
     @media(max-width:760px){.portrait-wrap{order:-1}.headshot{width:min(330px,86%);margin:auto}.social-row{gap:18px}}
+
+    .project-figure {
+      margin: 0;
+      align-content: center;
+      gap: 12px;
+      padding: 20px;
+    }
+    .project-figure figcaption {
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .cad-preview {
+      display: block;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: white;
+    }
+    .cad-preview:focus-visible {
+      outline: 2px solid #247f69;
+      outline-offset: 3px;
+    }
+    .project-figure .cad-preview img {
+      height: auto;
+      max-height: 326px;
+      object-fit: contain;
+    }
+    .clock-face {
+      display: grid;
+      grid-template-columns: 1fr 1fr .32fr 1fr 1fr;
+      align-items: center;
+      gap: clamp(5px, 1vw, 11px);
+      width: min(100%, 340px);
+      padding: clamp(14px, 2.6vw, 26px);
+      border: 1px solid #3d5049;
+      border-radius: 20px;
+      background: var(--dark);
+      box-shadow: 0 14px 26px #17202526;
+      color: var(--mint);
+    }
+    .clock-digit {
+      display: grid;
+      grid-template-columns: 11% 1fr 11%;
+      grid-template-rows: 7% 1fr 7% 1fr 7%;
+      gap: 1px;
+      aspect-ratio: 3 / 5;
+    }
+    .clock-digit span, .clock-colon span {
+      border-radius: 99px;
+      background: currentColor;
+      box-shadow: 0 0 8px #6de7c14d;
+    }
+    .clock-digit span:nth-child(1) { grid-area: 1 / 2; }
+    .clock-digit span:nth-child(2) { grid-area: 2 / 3; }
+    .clock-digit span:nth-child(3) { grid-area: 4 / 3; }
+    .clock-digit span:nth-child(4) { grid-area: 5 / 2; }
+    .clock-digit span:nth-child(5) { grid-area: 4 / 1; }
+    .clock-digit span:nth-child(6) { grid-area: 2 / 1; }
+    .clock-digit span:nth-child(7) { grid-area: 3 / 2; }
+    .clock-colon {
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+    }
+    .clock-colon span { width: 55%; aspect-ratio: 1; }
   </style>
 </head>
 <body>
   <nav class="nav" aria-label="Primary navigation"><a class="brand" href="#top">KF</a><div class="nav-links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
   <header class="hero" id="top"><div class="wrap hero-grid"><div><p class="kicker">Computer Engineering · McMaster University</p><h1>Kieran <span>Finnigan.</span></h1><p class="hero-copy">Second-year computer engineering student building where <strong>code and hardware meet</strong>, with an interest in rocketry and embedded systems.</p><div class="actions"><a class="button primary" href="#projects">View projects ↓</a><a class="button" href="#contact">Get in touch ↗</a></div></div><div class="portrait-wrap"><svg class="orbit" viewBox="0 0 360 360" aria-hidden="true"><g transform="rotate(-18 180 180)"><ellipse cx="180" cy="180" rx="172" ry="72"/><circle r="5"><animateMotion dur="9s" repeatCount="indefinite" path="M352 180A172 72 0 1 1 8 180A172 72 0 1 1 352 180"/></circle></g></svg><div class="photo-slot headshot"><img src="assets/headshot.webp" alt="Kieran Finnigan outdoors" width="900" height="1200"></div></div></div></header>
   <main>
-    <section id="about"><div class="wrap"><p class="label">01 · About</p><h2 class="section-title">Curious about how things work — and how to make them work better.</h2><div class="about"><p class="about-lead">I’m a Computer Engineering student from Burlington, Ontario, interested in systems where <span class="accent">software has to work with real hardware.</span></p><div class="about-copy"><p>At McMaster, I’m building a foundation in <strong>programming, CAD, electronics, and collaborative engineering.</strong> I enjoy taking an idea from an early sketch through modelling, testing, and troubleshooting.</p><p>Outside coursework, I’ve been exploring <strong>rocketry and spacecraft technology</strong> through a parametric model-rocket project using FreeCAD, Python, and OpenRocket. I've always had an interest in space exploration and through engineering have become particularly fascinated in sensing, telemetry, controls, and other embedded systems that support larger engineering projects.</p><p>I also enjoy building PCs, gaming, and creating short films — giving me another way to combine technical problem-solving with careful design.</p><div class="bubbles"><span class="bubble">Rocketry</span><span class="bubble">Embedded systems</span><span class="bubble">PC building</span><span class="bubble mint">3.9 GPA</span></div></div></div></div></section>
-    <section id="skills"><div class="wrap"><p class="label">02 · Skills</p><h2 class="section-title">Tools I use to turn ideas into working systems.</h2><div class="skills"><article class="skill"><small>Programming</small><h3>Python, Java, Arduino, C, C++</h3><p>Python is my strongest language, supported by coursework and project experience across software and embedded systems.</p></article><article class="skill"><small>CAD & simulation</small><h3>Inventor, AutoCAD, FreeCAD</h3><p>Mechanical modelling, parametric design, and fabrication planning, with basic introductory familiarity in Onshape.</p></article><article class="skill"><small>Hardware</small><h3>Sensors, servos, 3D printing</h3><p>Hands-on integration of electronics and mechanisms, including prototyping and troubleshooting.</p></article><article class="skill"><small>Creative</small><h3>Premiere Pro, Resolve, Photoshop</h3><p>Directing, shooting, and editing short films from initial concept through final delivery.</p></article></div></div></section>
-    <section id="experience"><div class="wrap"><p class="label">03 · Experience</p><h2 class="section-title">Learning through responsibility.</h2><div class="experience"><article class="job"><div class="date">Jun — Sep 2026</div><div><h3>Co-founder</h3><p class="org">Burlington Mobile Detailing · Burlington, ON</p><p>Managed marketing, customer outreach, bookkeeping, scheduling, and daily operations alongside a co-founder.</p></div></article><article class="job"><div class="date">Sep 2024 — Jun 2025</div><div><h3>Student Tutor</h3><p class="org">Nelson High School · Burlington, ON</p><p>Tutored Functions, Physics, Chemistry, and Computer Science while independently managing multiple weekly students.</p></div></article><article class="job"><div class="date">Jul 2023</div><div><h3>Summer Camp Program Leader</h3><p class="org">City of Burlington</p><p>Taught children ages 6–10 to play saxophone and coordinated with leaders, management, and caregivers.</p></div></article></div></div></section>
+    <section id="about">
+      <div class="wrap">
+        <p class="label">01 · About</p>
+        <h2 class="section-title">Curious about how things work — and how to make them work better.</h2>
+        <div class="about">
+          <p class="about-lead">I’m a Computer Engineering student from Burlington, Ontario, interested in systems where <span class="accent">software has to work with real hardware.</span></p>
+          <div class="about-copy">
+            <p>I study Computer Engineering at McMaster University and expect to graduate in April 2029. On the McMaster Rocketry Controls subteam, I work on how avionics boards fit and mount inside the bay.</p>
+            <p>I’m also designing an ESP32 wall clock to explore embedded C++, LED control, and a phone interface served by the device.</p>
+            <div class="bubbles"><span class="bubble">Rocketry</span><span class="bubble">Embedded systems</span><span class="bubble mint">First-year GPA 3.9</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="skills">
+      <div class="wrap">
+        <p class="label">02 · Skills</p>
+        <h2 class="section-title">Tools I use to turn ideas into working systems.</h2>
+        <div class="skills">
+          <article class="skill"><small>Programming and web</small><h3>C, C++, Python, Java, HTML, CSS</h3><p>I use Git for version control. For a robot-arm project, I integrated and tested teammates’ Python modules in a shared control interface.</p></article>
+          <article class="skill"><small>CAD and simulation</small><h3>Onshape, FreeCAD, Inventor, AutoCAD</h3><p>I used Onshape for avionics adapter design and FreeCAD and OpenRocket for a parametric rocket project.</p></article>
+          <article class="skill"><small>Electronics and prototyping</small><h3>Arduino, KiCad, sensors, servos</h3><p>PCB layout review, 3D printing, and hands-on sensor and actuator integration.</p></article>
+          <article class="skill"><small>Digital design</small><h3>Verilog, SystemVerilog, Quartus Prime</h3><p>Co-developed a 4-bit synchronous counter in Verilog and used Quartus Prime for FPGA synthesis and fitting.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="experience">
+      <div class="wrap">
+        <p class="label">03 · Experience</p>
+        <h2 class="section-title">Learning through responsibility.</h2>
+        <div class="experience">
+          <article class="job"><div class="date">Sep 2026 – Present</div><div><h3>Controls Subteam Member</h3><p class="org">McMaster Rocketry Team · Hamilton, ON</p><p>Model avionics mounting adapters and investigate PCB fit and clearances in the bay assembly.</p></div></article>
+          <article class="job"><div class="date">Jun – Sep 2026</div><div><h3>Co-founder</h3><p class="org">Burlington Mobile Detailing · Burlington, ON</p><p>Managed marketing, customer outreach, bookkeeping, scheduling, and daily operations alongside a co-founder.</p></div></article>
+          <article class="job"><div class="date">Sep 2024 – Jun 2025</div><div><h3>Student Tutor</h3><p class="org">Nelson High School · Burlington, ON</p><p>Tutored functions, physics, chemistry, and computer science across multiple weekly sessions.</p></div></article>
+          <article class="job"><div class="date">Jul 2023</div><div><h3>Summer Camp Program Leader</h3><p class="org">City of Burlington</p><p>Taught children ages 6–10 to play saxophone and coordinated with leaders, management, and caregivers.</p></div></article>
+          <article class="job"><div class="date">Sep 2022 – Jan 2024</div><div><h3>Bakery Clerk</h3><p class="org">Fortinos</p><p>Maintained bakery inventory, stocked shelves with fresh products, and baked cookies and muffins.</p></div></article>
+        </div>
+      </div>
+    </section>
     <section id="projects"><div class="wrap"><p class="label">04 · Projects</p><h2 class="section-title">Selected builds.</h2><div class="projects">
-      <article class="project"><div class="photo-slot project-photo"><img src="assets/rocket-project.webp" alt="CAD model of Kieran's parametric rocket" width="814" height="752" loading="lazy"></div><div class="project-body"><span class="meta">Python · FreeCAD · OpenRocket · Basic Onshape</span><h3>Parametric Rocket Design</h3><p>Created a partially scripted model rocket with a hollow airframe, avionics-sled mockup, motor envelope, centering rings, and three-fin layout. Recreated it in OpenRocket to study mass, centre of gravity and pressure, and static stability, then wrote a Python validation script.</p><div class="bubbles"><span class="bubble">CAD</span><span class="bubble">Simulation</span><span class="bubble mint">Featured</span></div></div></article>
+      <article class="project" id="esp32-clock">
+        <figure class="photo-slot project-photo project-figure">
+          <div class="clock-face" aria-hidden="true">
+            <span class="clock-digit"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+            <span class="clock-digit"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+            <span class="clock-colon"><span></span><span></span></span>
+            <span class="clock-digit"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+            <span class="clock-digit"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+          </div>
+          <figcaption>Display concept · 88:88 segment pattern</figcaption>
+        </figure>
+        <div class="project-body">
+          <span class="meta">ESP32 · C++ · Wi-Fi · CAD</span>
+          <h3>ESP32 RGBW Wall Clock</h3>
+          <p>I’m designing a four-digit wall clock with SK6812 RGBW LEDs, diffuser bars, and a 3D-printed enclosure. I’m planning Wi-Fi time sync, saved settings, and a phone-accessible control page for colour, brightness, and scheduled dimming. The first prototype will test how evenly one LED lights a diffuser bar.</p>
+          <div class="bubbles"><span class="bubble mint">Design stage</span></div>
+        </div>
+      </article>
+      <article class="project" id="rocketry-avionics">
+        <figure class="photo-slot project-photo project-figure">
+          <a class="cad-preview" href="assets/avionics-bay-assembly.png" target="_blank" rel="noopener" aria-label="Open the full McMaster Rocketry avionics bay CAD image">
+            <img src="assets/avionics-bay-assembly.png" alt="Team CAD assembly showing adapter plates and circuit boards mounted between the avionics bay rails" width="1114" height="1074" loading="lazy">
+          </a>
+          <figcaption>Avionics bay assembly · McMaster Rocketry team CAD</figcaption>
+        </figure>
+        <div class="project-body">
+          <span class="meta">McMaster Rocketry · Controls · Onshape</span>
+          <h3>Avionics Bay PCB Adapters</h3>
+          <p>I modelled full- and half-rack adapters in Onshape to reuse existing avionics PCBs and prepared the designs for the team’s critical design review. After the bay layout changed, I investigated a PCB clearance issue and tested a rear-bracket cutout in CAD.</p>
+        </div>
+      </article>
+      <article class="project"><div class="photo-slot project-photo"><img src="assets/rocket-project.webp" alt="CAD model of Kieran's parametric rocket" width="814" height="752" loading="lazy"></div><div class="project-body"><span class="meta">Python · FreeCAD · OpenRocket</span><h3>Parametric Rocket Design</h3><p>Created a partially scripted model rocket with a hollow airframe, avionics-sled mockup, motor envelope, centering rings, and three-fin layout. Recreated it in OpenRocket to study mass, centre of gravity and pressure, and static stability, then wrote a Python validation script.</p><div class="bubbles"><span class="bubble">CAD</span><span class="bubble">Simulation</span></div></div></article>
       <article class="project"><div class="photo-slot project-photo"><img src="assets/accessibility-project.webp" alt="Accessibility storage prototype with ultrasonic sensor and servo latch" width="1144" height="710" loading="lazy"></div><div class="project-body"><span class="meta">Arduino · Sensors · Servo · CAD</span><h3>Accessibility Storage Solution</h3><p>Designed a storage system for a wheelchair user with limited hand dexterity. An ultrasonic sensor triggers a servo-powered latch so the bag can be opened without forceful hand movement.</p><a class="project-link" href="https://peat-captain-88e.notion.site/Project-3-Power-In-Community-2dccb5e2924881848b54f6f0cd131a23" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1.1l2-2A5 5 0 0 0 12 4l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1-.1l-2 2A5 5 0 0 0 12 20l1.1-1.1"/></svg>View project page</a><div class="bubbles"><span class="bubble">Assistive tech</span><span class="bubble">Team coordinator</span></div></div></article>
-      <article class="project"><div class="photo-slot project-photo"><img src="assets/custom-pc.webp" alt="Interior of Kieran's custom PC build" width="1173" height="1600" loading="lazy"></div><div class="project-body"><span class="meta">Hardware · Assembly · Systems</span><h3>Custom PC Build</h3><p>Selected compatible components, assembled and wired the system, planned cooling, manually flashed firmware update to motherboard while trouble shooting, and overclocked and optimized the OS for performance.</p><div class="bubbles"><span class="bubble">PC hardware</span><span class="bubble">Troubleshooting</span></div></div></article>
     </div></div></section>
     <section id="awards"><div class="wrap"><p class="label">05 · Recognition</p><h2 class="section-title">A few things I’m proud of.</h2><div class="awards"><div class="award"><strong>1st Overall, 1st Cinematography, 3rd Editing</strong><span>Eddies Film Festival · $1,000 prize · 2025</span></div><div class="award"><strong>Top 10 Regional, Provincial Participant</strong><span>DECA · 2024–2025</span></div><div class="award"><strong>3rd Place, Mirai Project</strong><span>Inspire Tech · 2025</span></div><div class="award"><strong>Best Marching Band</strong><span>St. Patrick’s Day Parade · Dublin · 2023</span></div></div></div></section>
     <section id="contact"><div class="wrap"><div class="contact"><h2>Let’s build something <span>worth testing.</span></h2><div class="contact-list"><a class="contact-pill" href="mailto:kieran.finnigan7@gmail.com"><small>Email</small><span>kieran.finnigan7@gmail.com ↗</span></a><a class="contact-pill" href="tel:+19054641160"><small>Phone</small><span>905-464-1160 ↗</span></a><div class="contact-pill"><small>Location</small><span>Burlington, Ontario</span></div></div></div></div></section>
